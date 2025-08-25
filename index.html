@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>One Hundred and Fifty Reasons I Love You Sandy — Dan ❤️</title>
+
+<!-- Pretty fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg1:#0f1d2b;
+    --bg2:#1b3358;
+    --bg3:#2f80ed;
+    --gold:#ffd166;
+    --ink:#0c1222;
+    --soft:#ffffffde;
+    --glass:rgba(255,255,255,.08);
+    --accent:#ff4d6d;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    color:#f7f9ff;
+    font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial,Helvetica,sans-serif;
+    line-height:1.6;
+    background:
+      radial-gradient(1200px 800px at 10% 10%, rgba(255,255,255,.06), transparent 60%),
+      radial-gradient(900px 600px at 90% 90%, rgba(255,255,255,.05), transparent 60%),
+      linear-gradient(120deg,var(--bg1),var(--bg2) 40%,var(--bg3));
+    background-size:400% 400%;
+    animation:bgshift 18s ease-in-out infinite;
+    overflow-x:hidden;
+  }
+  @keyframes bgshift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+  /* Floating hearts */
+  .hearts{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.6}
+  .hearts span{
+    position:absolute; bottom:-8vh; width:18px; height:18px; border-radius:50%;
+    background: radial-gradient(circle at 35% 35%, #fff, var(--accent) 60%);
+    transform:translateX(-50%) rotate(45deg) scale(0.8);
+    box-shadow: -10px 10px 0 0 var(--accent);
+    animation: floatUp linear infinite;
+    filter: drop-shadow(0 4px 10px rgba(255,77,109,.35));
+  }
+  @keyframes floatUp{
+    0%{ transform:translateY(0) translateX(0) rotate(45deg) scale(.8); opacity:0 }
+    10%{opacity:.9}
+    100%{ transform:translateY(-120vh) translateX(var(--drift)) rotate(45deg) scale(1.1); opacity:0 }
+  }
+
+  /* Containers */
+  .wrap{position:relative; z-index:1}
+  header.hero{
+    min-height:92vh; display:grid; place-items:center; padding:24px;
+  }
+  .card{
+    width:min(1100px,92vw);
+    display:grid; grid-template-columns: 1fr 1.3fr; gap:28px;
+    padding:28px; border-radius:28px;
+    background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+    border:1px solid rgba(255,255,255,.18);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+  }
+  .photo{
+    position:relative; overflow:hidden; border-radius:22px; min-height:360px;
+  }
+  .photo img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    transform:scale(1.02);
+    animation: gentle 12s ease-in-out infinite;
+  }
+  @keyframes gentle{
+    0%,100%{transform:scale(1.02)}
+    50%{transform:scale(1.06)}
+  }
+  .title{
+    padding:8px 8px 8px 0;
+    display:flex; flex-direction:column; gap:16px; justify-content:center;
+  }
+  .title h1{
+    margin:0;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight:800;
+    letter-spacing:.5px;
+    line-height:1.15;
+  }
+  .title h1 .script{
+    display:block; font-family:"Great Vibes",cursive; font-weight:400;
+    font-size: clamp(44px, 5vw, 70px); color:var(--gold); text-shadow:0 6px 24px rgba(0,0,0,.35);
+  }
+  .lead{
+    margin:0; font-size:clamp(14px, 1.9vw, 18px); color:var(--soft)
+  }
+
+  .controls{display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:6px}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    border:0; padding:12px 18px; border-radius:999px; cursor:pointer;
+    font-weight:700; letter-spacing:.3px;
+    background:linear-gradient(135deg,var(--accent),#ff859d);
+    color:white; box-shadow:0 10px 30px rgba(255,77,109,.35);
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn.secondary{
+    background:linear-gradient(135deg,#ffce6a,var(--gold));
+    color:#3a2c00; box-shadow:0 10px 30px rgba(255,209,102,.35);
+  }
+
+  /* Scroll section */
+  section#reasons{
+    scroll-margin-top:18px;
+    padding:28px 18px 80px;
+  }
+  .paper{width:min(1100px,92vw);
+    margin:0 auto;
+    padding:24px clamp(18px, 3.2vw, 38px) 40px;
+    border-radius:24px;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.06));
+    border:1px solid rgba(255,255,255,.18);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+  }
+
+  .paper header h2{
+    margin:0 0 6px 0; font-weight:800;
+    font-size: clamp(22px, 4vw, 34px);
+  }
+  .paper header p{ margin:0 0 18px 0; color:var(--soft) }
+
+  ol.reason-list{
+    counter-reset: item;
+    list-style:none; padding:0; margin:8px 0 0 0;
+    display:grid; gap:10px;
+  }
+  ol.reason-list li{
+    position:relative;
+    padding:14px 16px 14px 64px;
+    background: rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.16);
+    border-radius:16px;
+    transform: translateY(10px);
+    opacity:0;
+    transition: transform .6s cubic-bezier(.2,.65,.2,1), opacity .6s ease, background .2s ease;
+  }
+  ol.reason-list li.show{ transform: translateY(0); opacity:1 }
+  ol.reason-list li:hover{ background: rgba(255,255,255,.10) }
+
+  ol.reason-list li::before{
+    counter-increment:item;
+    content: counter(item);
+    position:absolute; left:16px; top:50%; transform:translateY(-50%);
+    width:38px; height:38px; border-radius:10px;
+    display:grid; place-items:center;
+    font-weight:800; color:#1b0b12;
+    background: linear-gradient(135deg,#ffd6e3,#ffc1d0,#fff);
+    box-shadow: 0 6px 16px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.7);
+  }
+
+  footer.note{
+    text-align:center; margin-top:26px; color:var(--soft);
+    font-size:clamp(14px, 1.8vw, 16px)
+  }
+
+  /* Small screens */
+  @media (max-width: 860px){
+    .card{ grid-template-columns: 1fr; gap:18px; padding:22px }
+    .photo{ min-height:300px }
+    .title{ padding:0 }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating hearts -->
+<div class="hearts" aria-hidden="true" id="hearts"></div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="card">
+      <figure class="photo">
+        <img src="san.jpg" alt="     My Evermine" />
+      </figure>
+      <div class="title">
+        <h1>
+          One Hundred and Fifty Reasons
+          <span class="script">I Love You Sandy</span>
+        </h1>
+        <p class="lead">Hopeful you read it all, they come from my heart, my mind, and my thoughts. — Yours always, <strong>Dan ❤️</strong></p>
+
+        <div class="controls">
+          <button class="btn" id="playBtn" type="button" aria-pressed="false">▶️ Play</button>
+          <a class="btn secondary" href="#reasons">Start reading</a>
+        </div>
+
+        <!-- Hidden audio: set your own file name -->
+        <audio id="bgm" preload="auto" loop>
+          <!-- Replace with your song file, e.g. song.mp3 -->
+          <source src="James_Arthur_-_Say_You_Wont_Let_Go_CeeNaija.com_.mp3" type="audio/mpeg">
+        </audio>
+      </div>
+    </div>
+  </header>
+
+  <section id="reasons">
+    <div class="paper">
+      <header>
+        <h2>Reasons, from 1 to ∞</h2>
+        <p>Every line is a heartbeat. Scroll slowly—let each one hug you.</p>
+      </header>
+
+      <ol class="reason-list" id="list">
+        <li>You are strong ife</li>
+        <li>I love your beautiful heart, it is pure</li>
+        <li>Your eyes have this secret language that only I understand</li>
+        <li>The sound of your voice when you are about to fall asleep</li>
+        <li>Your voice stays with me even after the call ends</li>
+        <li>Even quiet moments feel alive when you are there</li>
+        <li>The way you look at me, like I matter more than the world</li>
+        <li>I love the soft side you show when no one else is around</li>
+        <li>The way your faith keeps you steady</li>
+        <li>I love the drive you have when you are passionate</li>
+        <li>Talking about our future like it is already written</li>
+        <li>How you stay and listen when I rant</li>
+        <li>Celebrating wins with you is sweeter than the win itself</li>
+        <li>The way you dance makes me speechless</li>
+        <li>The way you arc, a perfect ten out of ten</li>
+        <li>The way your mind works amazes me every single time</li>
+        <li>Every choice you make shows wisdom beyond your years</li>
+        <li>You turn distance into something bearable</li>
+        <li>Forever does not seem scary anymore, it seems possible</li>
+        <li>With you, I feel understood without speaking</li>
+        <li>You understand moods without explanation</li>
+        <li>Morning face, adorable</li>
+        <li>Hearing you say my name feels like music</li>
+        <li>Those stolen glances, dangerous but sweet</li>
+        <li>Somehow you make me blush like a teenager</li>
+        <li>Sweetness comes naturally to you</li>
+        <li>Your confidence is attractive</li>
+        <li>I love your thoughtfulness, it is rare and precious</li>
+        <li>How you love children, you will be a great mom</li>
+        <li>I love how you are both soft and strong</li>
+        <li>Your imperfections are perfect to me</li>
+        <li>Your little I miss you words and texts melt me</li>
+        <li>Our one kiss, I still feel the flavor on my lips</li>
+        <li>Your excitement when you see food, it is contagious</li>
+        <li>I love teasing you and you teasing me back</li>
+        <li>Hard work and grace seem to flow naturally in you</li>
+        <li>Sharing visions with you gives me hope</li>
+        <li>Spontaneous plans with you turn into my best memories</li>
+        <li>Being the first child, responsibility lifts you up</li>
+        <li>Learning never stops with you</li>
+        <li>Giving comes naturally to you</li>
+        <li>Your scent stays on my mind</li>
+        <li>The way your lips curve when you are about to smile</li>
+        <li>I love to watch you eat</li>
+        <li>Your thoughtfulness in the smallest things</li>
+        <li>Your little gestures like checking up on me</li>
+        <li>How you study, like an AI</li>
+        <li>Your beauty, inside and out</li>
+        <li>Your digital kisses</li>
+        <li>The way your hair falls perfectly, even when messy</li>
+        <li>Your appreciation for life</li>
+        <li>Your dreams make me dream bigger</li>
+        <li>Your heart is where I want to stay</li>
+        <li>Your dedication to things you love</li>
+        <li>You teach me something new every day, today lesson I will always love you</li>
+        <li>The way you see the world differently</li>
+        <li>You make me rich in a way money cannot</li>
+        <li>You see opportunities where others see problems</li>
+        <li>You think like a boss, act like a queen</li>
+        <li>Your ability to plan ahead is beautiful</li>
+        <li>You believe nothing is impossible</li>
+        <li>I love that you pray over everything you do</li>
+        <li>You lean on His word when things are hard</li>
+        <li>You draw me closer to God</li>
+        <li>Your love for your family makes me dream one with you</li>
+        <li>You speak blessing</li>
+        <li>Your posture is unforgettable, especially that little finger bite posture</li>
+        <li>Your body feels like it was made for me to admire</li>
+        <li>Your curves are beautiful and unique</li>
+        <li>Your skin tone is radiant, little spots do not last two days</li>
+        <li>Your backside</li>
+        <li>Everything about your body is art to me</li>
+        <li>You are my safe place</li>
+        <li>I love it when you sleep off on call knowing you ended the day talking to me</li>
+        <li>You have a spark no one else has</li>
+        <li>You give me butterflies still</li>
+        <li>You make me always want to teleport</li>
+        <li>You have a little dramatic flair that cracks me up</li>
+        <li>Your little sarcasm moments are chef kiss</li>
+        <li>You will say I am on a diet and in two seconds crave shawarma</li>
+        <li>You always have funny comebacks</li>
+        <li>You do not like being wrong but you admit it later</li>
+        <li>I love your blonde wings, they remind me of your dance and our picture that night</li>
+        <li>Your humor</li>
+        <li>I love you because you love God</li>
+        <li>You listen</li>
+        <li>Your affection</li>
+        <li>Your passion</li>
+        <li>Your mind</li>
+        <li>Your independence</li>
+        <li>The way you dress yourself</li>
+        <li>Always giving your all</li>
+        <li>Your gratitude</li>
+        <li>Your face when you are focused</li>
+        <li>Your patience</li>
+        <li>How you leaned your head on my shoulder our last night together</li>
+        <li>Your love for anime</li>
+        <li>Your love for football even if we are rivals</li>
+        <li>The way you keep me fed</li>
+        <li>Your soul</li>
+        <li>Your playfulness</li>
+        <li>You never give up</li>
+        <li>How you treat others</li>
+        <li>Talent shines in your hands</li>
+        <li>How generous you are</li>
+        <li>You are sweet to your momma</li>
+        <li>You are sweet to your brothers</li>
+        <li>Your soft skin</li>
+        <li>Your nerdy side</li>
+        <li>Your nose</li>
+        <li>You are responsible and strong minded</li>
+        <li>The way you breathe when you sleep</li>
+        <li>The way you hug your teddy makes me a little jealous of that teddy</li>
+        <li>The way you curl up makes me want to wrap you in my arms instead</li>
+        <li>How you are not afraid to be yourself</li>
+        <li>You make me think positive when I am negative</li>
+        <li>Your imagination cuddles</li>
+        <li>With you I feel at home</li>
+        <li>I love that you show the things you are good at</li>
+        <li>I love how we have inside jokes, do we, no</li>
+        <li>Your goofy acts</li>
+        <li>Your lashes</li>
+        <li>Your height, so cute</li>
+        <li>The way you show me your dresses</li>
+        <li>You are so smart</li>
+        <li>Not afraid to look silly</li>
+        <li>Your kitchen magic</li>
+        <li>Your goals and what you do to achieve them</li>
+        <li>How you always try to help everyone</li>
+        <li>How you never tell me I look bad</li>
+        <li>How outgoing you are</li>
+        <li>I love your charm and charisma</li>
+        <li>I love how modest you are</li>
+        <li>I love watching you dance</li>
+        <li>I love how you appreciate me</li>
+        <li>I love how you value my opinions</li>
+        <li>I love how I never get tired of looking at you</li>
+        <li>I love how you tell me not to worry about men</li>
+        <li>I love how you surprised me on my birthday</li>
+        <li>I love how cute you are when you are lazy</li>
+        <li>I love how hygienic you are</li>
+        <li>I love the way you let me comfort you</li>
+        <li>I love all the expressions your face makes</li>
+        <li>I love how you think of the most clever things</li>
+        <li>I love being yours</li>
+        <li>I love our kids already, do not say ashow</li>
+        <li>I love that you are Evermine</li>
+        <li>I love how you give special meaning to life</li>
+        <li>I love that you can do anything you set your mind to</li>
+        <li>I love you more than yesterday</li>
+        <li>I love your bubu gowns</li>
+        <li>Do you love it</li>
+        <li>There will never be an end to my reasons, loving you is infinite</li>
+        <li>And if I could find one thousand more reasons, they would still lead back to one truth, I simply love you</li>
+      </ol>
+
+      <footer class="note">— Yours always, <strong>Dan ❤️</strong></footer>
+    </div>
+  </section>
+</div>
+
+<script>
+  // Music play/pause
+  const audio = document.getElementById('bgm');
+  const playBtn = document.getElementById('playBtn');
+  let playing = false;
+
+  function toggleMusic(){
+    if(!playing){
+      audio.play().then(()=>{
+        playing = true;
+        playBtn.textContent = '⏸️ Pause';
+        playBtn.setAttribute('aria-pressed','true');
+      }).catch(()=>{ /* autoplay might be blocked until first gesture */ });
+    }else{
+      audio.pause();
+      playing = false;
+      playBtn.textContent = '▶️ Play';
+      playBtn.setAttribute('aria-pressed','false');
+    }
+  }
+  playBtn.addEventListener('click', toggleMusic);
+  // Create floating hearts
+  const hearts = document.getElementById('hearts');
+  function spawnHeart(){
+    const h = document.createElement('span');
+    const left = Math.random()*100;
+    const dur = 8 + Math.random()*8;
+    const drift = (Math.random()*80-40) + 'vw';
+    h.style.left = left + 'vw';
+    h.style.animationDuration = dur + 's';
+    h.style.setProperty('--drift', drift);
+    hearts.appendChild(h);
+    setTimeout(()=> h.remove(), dur*1000);
+  }
+  setInterval(spawnHeart, 700);
+
+  // Reveal list items on scroll
+  const items = document.querySelectorAll('#list li');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('show'); obs.unobserve(e.target)} })
+  }, {threshold:0.1});
+  items.forEach(li=>obs.observe(li));
+</script>
+</body>
+</html>
